@@ -41,7 +41,7 @@ function Tech({all=false})
     {
     
     tech.slice(0,all?tech.length:8).map(([name,Icon,color],i)=>
-    <motion.div className="tech" key={name} whileHover={{y:-7,rotate:4}}>
+    <motion.div className="tech" key={name} whileHover={{y:-7,rotate:4}} whileTap={{scale:.94}}>
         <motion.span style={{color}} animate={{y:[0,-5,0]}} transition={{duration:3+i%3,repeat:Infinity,delay:i*.17}}>
             <Icon size={32}/>
             </motion.span><small>{name}</small>
@@ -53,15 +53,15 @@ function Tech({all=false})
 
 function Heading({tag,title,desc})
 {
-    return <header className="heading"><span className="eyebrow">{tag}</span><h1>{title}</h1><p>{desc}</p></header>
+    return <motion.header className="heading" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}}><span className="eyebrow">{tag}</span><h1>{title}</h1><p>{desc}</p></motion.header>
 }
 
 function Project({p,i=0})
 {
-    return <motion.article layout className="card project" whileHover={{y:-5}}>
+    return <motion.article layout className="card project" whileHover={{y:-7}} whileTap={{scale:.985}} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}}>
         <Link to={'/projects/'+p.id} className={'cover cover'+i%4}>
 
-        {p.image?<img src={p.image} alt={p.title}/>:<><span className="cover-mark">{['✳','◈','⌘','✦'][i%4]}</span><span>PROJECT / {String(i+1).padStart(2,'0')}</span></>}
+        {p.image?<img src={p.image} alt={p.title} loading="lazy" decoding="async"/>:<><span className="cover-mark">{['✳','◈','⌘','✦'][i%4]}</span><span>PROJECT / {String(i+1).padStart(2,'0')}</span></>}
         </Link>
         <div className="projectbody">
             <span className="eyebrow">{p.category}</span>
@@ -78,23 +78,23 @@ function Project({p,i=0})
 function Home()
 {
     return <><section className="hero">
-        <div>
+        <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
             <span className="eyebrow">✦ ICT UNDERGRADUATE / SRI LANKA</span>
-            <h1>Design with purpose.<br/><em>Build with curiosity.</em></h1>
+            <h1>Design with purpose.<br/><em>Engineer experiences.</em></h1>
             <p>Hi, I’m {profile.name}. An aspiring UI/UX engineer, frontend developer and creative designer exploring the intersection of design and technology.</p>
             <div className="actions">
                 <Link className="btn" to="/projects">Explore my work <ArrowRight size={18}/></Link>
                 <Link className="btn secondary" to="/about">Get to know me</Link>
             </div>
-        </div>
+        </motion.div>
         
         <div className="heroart">
             <div className="orb"/><div className="orbit o1"/><div className="orbit o2"/>
             <motion.div className="artcenter" animate={{y:[0,-12,0]}} transition={{duration:5,repeat:Infinity}}>{profile.photo?<img src={profile.photo} alt={profile.name}/>:<><span>✳</span><small>DESIGN × CODE</small></>}</motion.div>
             <span className="float f1"><SiFigma/></span>
             <span className="float f2"><SiReact/></span>
-            <span className="float f3"><SiDocker/></span>
-            </div></section><section>
+            <span className="float f3"><SiDocker/></span><div className="artlabel"><span className="signal"/> DESIGN / CODE / CREATE</div>
+            </div></section><section className="focusgrid">{[["01","Interface design","Figma · Prototyping"],["02","Frontend engineering","React · JavaScript"],["03","Creative technology","Design · Development"]].map(([n,t,d])=><motion.article key={n} className="card focuscard" whileHover={{y:-5}} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><span className="eyebrow">{n} / FOCUS</span><h3>{t}</h3><p>{d}</p></motion.article>)}</section><section>
                 <div className="sectionhead">
                     <h2>My creative toolkit</h2>
                     <Link to="/skills">All skills ↗</Link>
@@ -146,7 +146,7 @@ function Projects()
     return <><Heading tag="02 / SELECTED WORK" title="Ideas made tangible." desc="Academic projects, practical learning and commercial creative work."/>
     
     <div className="filters">
-        {['All',...new Set(projects.map(p=>p.category))].map(c=><button key={c} className={filter===c?'active':''} onClick={()=>set(c)}>{c}</button>)}
+        {['All',...new Set(projects.map(p=>p.category))].map(c=><motion.button key={c} whileTap={{scale:.94}} aria-pressed={filter===c} className={filter===c?'active':''} onClick={()=>set(c)}>{c}</motion.button>)}
     </div>
     
     <motion.div layout className="grid">
@@ -224,7 +224,7 @@ function App(){
     useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark]);
     useEffect(()=>{window.scrollTo(0,0);setOpen(false)},[location.pathname]);
     
-    return <><a className="skip" href="#main">Skip to content</a><nav className="nav"><Link className="brand" to="/"><span>✳</span> {profile.initials}<b>.</b></Link>
+    return <><div className="ambient" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><nav className="nav"><Link className="brand" to="/"><span>✳</span> {profile.initials}<b>.</b></Link>
     
     <div className={'navlinks '+(open?'open':'')}>{nav.map(([name,path])=>
         <NavLink key={path} to={path} end={path==='/'}>{name}</NavLink>)}

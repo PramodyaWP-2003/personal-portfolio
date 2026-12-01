@@ -14,7 +14,7 @@ export const profile = {
     email: 'pramodya.wp@gmail.com',
     github: 'https://github.com/PramodyaWP-2003',
     linkedin: 'https://www.linkedin.com/in/pasindu-pramodya-0a6017418',
-    cv: '',
+    cv: '/documents/w_p_pramodya_cv_1.pdf',
     photo: '/profile.jpg'
 };
 
@@ -127,8 +127,16 @@ export const certificates = [
         title: 'Git and GitHub',
         issuer: 'IBM',
         status: 'Completed',
-        image: '',
-        url: ''
+        image: '/certificates/Courseragitandgithub.jpg',
+        url: '/certificates/CourseraR0B2Y07WU93H.pdf'
+    },
+
+    {
+        title: 'Web_Design_for_Beginners_E-Certificate',
+        issuer: 'University of Moratuwa',
+        status: 'Completed',
+        image: '/certificates/we_design_certificate.jpg',
+        url: '/certificates/Web_Design_for_Beginners_E-Certificate.pdf'
     },
 
     {
@@ -137,6 +145,14 @@ export const certificates = [
         status: 'In progress',
         image: '',
         url: ''
+    },
+
+    {
+        title: 'Cloud_Foundations',
+        issuer: 'AWS',
+        status: 'Completed',
+        image: '/certificates/aws-academy-graduate-cloud-foundations-training-bad (1).png',
+        url: '/certificates/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260610-31-a0bh44.pdf'
     },
 
     {
